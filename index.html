@@ -6,130 +6,139 @@
 <link rel="icon" href="data:,">
 <title>Maestro at GITEX: show files</title>
 <style>
+  @font-face { font-family: 'M PLUS U'; src: url(fonts/MPLUSU-latin-100_900.woff2) format('woff2');
+    font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: 'Plus Jakarta Sans'; src: url(fonts/PlusJakartaSans-latin-300_800.woff2) format('woff2');
+    font-weight: 300 800; font-display: swap; }
+  :root { color-scheme: dark; --ink: #fff; --muted: #c6ecf5; --cyan: #00c1de; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #f7f8f5; color: #18251e; font: 1rem/1.5 system-ui, sans-serif; }
-  main { max-width: 52rem; margin: auto; padding: clamp(1.25rem, 5vw, 3rem); }
-  h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin: 0 0 .75rem; }
-  ul { margin: 1.6rem 0 0; padding: 0; list-style: none; border-top: 1px solid #c9d4cd; }
-  li { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-        padding: 1rem 0; border-bottom: 1px solid #c9d4cd; }
-  li div { min-width: 0; }
-  h2 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
-  p { margin: .2rem 0; }
-  .size, .current { font-size: .875rem; color: #355444; }
-  .current { display: inline-block; margin-left: .35rem; }
-  a { display: inline-block; flex: none; background: #19513a; color: white;
-       padding: .65rem .95rem; border-radius: .35rem; font-weight: 650; text-decoration: none; }
-  a:hover { background: #0f3a28; }
-  a:focus-visible { outline: 3px solid #19513a; outline-offset: 3px; }
-  @media (max-width: 34rem) { li { flex-direction: column; align-items: start; gap: .65rem; } }
+  body { margin: 0; min-height: 100vh; color: var(--ink);
+    background: radial-gradient(ellipse 70% 28rem at 50% 0, #103f60 0%, transparent 100%),
+      linear-gradient(180deg, #002b54 0%, #00162e 78%);
+    font: 1rem/1.5 'Plus Jakarta Sans', system-ui, sans-serif; }
+  main { max-width: 64rem; margin: auto; padding: clamp(1.25rem, 5vw, 3.5rem); }
+  header { position: relative; isolation: isolate; overflow: hidden; text-align: center;
+    padding: clamp(1.6rem, 4vw, 3.25rem) 0 clamp(2.1rem, 5vw, 3.75rem); }
+  h1 { position: relative; margin: 0; font-size: clamp(1.85rem, 7.1vw, 3.55rem);
+    line-height: 1.13; font-weight: 800; letter-spacing: -.045em; }
+  .wordmark { font-family: 'M PLUS U', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 790; letter-spacing: -.025em; }
+  header p { margin: .5rem 0 0; color: #d9f6fb;
+    font-size: clamp(.95rem, 2vw, 1.16rem); font-weight: 600; }
+  .pixels { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .pixels::before, .pixels::after { content: ''; position: absolute; width: 6px; height: 6px; }
+  .pixels::before { top: 20%; left: 0; box-shadow:
+    8px 12px #0877ad, 44px 53px #104f90, 63px 24px #0b4195, 89px 85px #0c6f9c,
+    127px 48px #0c5a86, 22px 97px #0c82a8, 110px 112px #692745, 149px 7px #11538a; }
+  .pixels::after { top: 14%; right: 0; box-shadow:
+    -12px 79px #126ca0, -31px 37px #0d88a8, -48px 112px #0e4e90, -65px 16px #66314f,
+    -83px 65px #0a60a0, -120px 99px #114d82, -136px 30px #12507e, -158px 77px #135479; }
+  ul { display: grid; gap: .8rem; list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: clamp(10rem, 23vw, 14rem) minmax(0, 1fr) auto;
+    align-items: center; gap: clamp(.9rem, 2.2vw, 1.5rem); padding: .75rem 1rem .75rem .75rem;
+    background: #072540; border: 1px solid #2a506b; border-radius: .7rem; }
+  li:first-child { background: #0a3152; border-color: #49748e; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover;
+    border: 1px solid #32506a; border-radius: .42rem; }
+  h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.38rem); font-weight: 800; }
+  .version { color: #9be8f1; font-size: .7em; font-weight: 700; white-space: nowrap; }
+  .details p { margin: .18rem 0 0; }
+  .details .file { margin-top: .42rem; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+  .file span { margin: 0 .2em; }
+  .download { display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+    min-height: 48px; padding: .65rem 1rem; border-radius: .4rem; background: var(--cyan);
+    color: #00162e; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .download:hover { background: #7be9f3; }
+  .download:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-width: 41rem) {
+    li { grid-template-columns: minmax(0, 1fr); padding: .75rem; gap: .72rem; }
+    .pixels { opacity: .5; }
+    .details { padding: 0 .1rem; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Maestro at GITEX: show files</h1>
-  <p>Current stage deck <strong>v9.9</strong></p>
+  <header>
+    <span class="pixels" aria-hidden="true"></span>
+    <h1><span class="wordmark">Maestro</span> at GITEX</h1>
+    <p>Show files</p>
+  </header>
   <ul>
     <li>
-      <div><h2>maestro-gitex-v9.9.html <strong class="current">Current deck</strong></h2>
-      <p>The current stage presentation. Download and open in Chrome.</p><span class="size">235.78 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/maestro-gitex-v9.9.html" aria-label="Download maestro-gitex-v9.9.html">Download</a>
+      <img src="thumbnails/presentation.webp?v=4f51a828ba6d" width="768" height="432" alt="">
+      <div class="details">
+        <h2>Stage presentation <span class="version">v9.9</span></h2>
+        <p>Download the offline stage deck and open it in Chrome.</p>
+        <p class="file">maestro-gitex-v9.9.html <span aria-hidden="true">·</span> 235.78 MB</p>
+      </div>
+      <a class="download" href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/maestro-gitex-v9.9.html" aria-label="Download Stage presentation v9.9">Download
+        <span aria-hidden="true">↓</span></a>
     </li>
     <li>
-      <div><h2>maestro-gitex-v9.6.html <span class="size">Older deck</span></h2>
-      <p>Animated stage deck with all films, images, fonts and music built in for offline playback.</p><span class="size">235.73 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/maestro-gitex-v9.6.html" aria-label="Download maestro-gitex-v9.6.html">Download</a>
+      <img src="thumbnails/fatima.webp?v=424676519343" width="768" height="432" alt="">
+      <div class="details">
+        <h2>Fatima <span class="version">v2.3</span></h2>
+        <p>Fatima returns to finish her degree while raising two children.</p>
+        <p class="file">fatima_v2.3.mp4 <span aria-hidden="true">·</span> 49.67 MB</p>
+      </div>
+      <a class="download" href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/fatima_v2.3.mp4" aria-label="Download Fatima v2.3">Download
+        <span aria-hidden="true">↓</span></a>
     </li>
     <li>
-      <div><h2>noura-v2.2.mp4</h2>
-      <p>Noura’s 60-second persona film for the booth TVs.</p><span class="size">34.72 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/noura-v2.2.mp4" aria-label="Download noura-v2.2.mp4">Download</a>
+      <img src="thumbnails/noura.webp?v=f6dbf279729d" width="768" height="432" alt="">
+      <div class="details">
+        <h2>Noura <span class="version">v2.2</span></h2>
+        <p>Noura works through a tricky AI lesson with her tutor.</p>
+        <p class="file">noura-v2.2.mp4 <span aria-hidden="true">·</span> 34.72 MB</p>
+      </div>
+      <a class="download" href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/noura-v2.2.mp4" aria-label="Download Noura v2.2">Download
+        <span aria-hidden="true">↓</span></a>
     </li>
     <li>
-      <div><h2>fatima_v2.3.mp4</h2>
-      <p>Fatima’s 60-second persona film for the booth TVs.</p><span class="size">49.67 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/fatima_v2.3.mp4" aria-label="Download fatima_v2.3.mp4">Download</a>
-    </li>
-    <li>
-      <div><h2>saeed-film-v2.3-1080p.mp4</h2>
-      <p>Saeed’s 60-second persona film for the booth TVs.</p><span class="size">56.71 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/saeed-film-v2.3-1080p.mp4" aria-label="Download saeed-film-v2.3-1080p.mp4">Download</a>
-    </li>
-    <li>
-      <div><h2>deck-journey.mp4</h2>
-      <p>Reem’s Maestro Journey lesson and live call in full screen.</p><span class="size">12.20 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/deck-journey.mp4" aria-label="Download deck-journey.mp4">Download</a>
-    </li>
-    <li>
-      <div><h2>deck-ipad.mp4</h2>
-      <p>Reem’s Maestro Journey lesson and live call on an iPad.</p><span class="size">24.64 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/deck-ipad.mp4" aria-label="Download deck-ipad.mp4">Download</a>
-    </li>
-    <li>
-      <div><h2>majid-tutor-film-v3.mp4</h2>
-      <p>Ask Majid, a short film featuring Maestro’s Data Management AI tutor.</p><span class="size">25.22 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/majid-tutor-film-v3.mp4" aria-label="Download majid-tutor-film-v3.mp4">Download</a>
-    </li>
-    <li>
-      <div><h2>amna-tutor-film-v3.mp4</h2>
-      <p>The Road to the Union, a short film featuring Maestro’s UAE Studies AI tutor.</p><span class="size">42.56 MB</span></div>
-      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/amna-tutor-film-v3.mp4" aria-label="Download amna-tutor-film-v3.mp4">Download</a>
+      <img src="thumbnails/saeed.webp?v=fc3c8c6da4b0" width="768" height="432" alt="">
+      <div class="details">
+        <h2>Saeed <span class="version">v2.3</span></h2>
+        <p>Saeed fits his lessons around life on the move.</p>
+        <p class="file">saeed-film-v2.3-1080p.mp4 <span aria-hidden="true">·</span> 56.71 MB</p>
+      </div>
+      <a class="download" href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/saeed-film-v2.3-1080p.mp4" aria-label="Download Saeed v2.3">Download
+        <span aria-hidden="true">↓</span></a>
     </li>
   </ul>
 </main>
 <script type="application/json" id="show-manifest">
 {
-  "current_deck": {
-    "name": "maestro-gitex-v9.9.html",
-    "version": "v9.9"
-  },
-  "files": [
-    {
+  "slots": {
+    "presentation": {
       "name": "maestro-gitex-v9.9.html",
-      "description": "The current stage presentation. Download and open in Chrome.",
-      "bytes": 235775948
+      "bytes": 235775948,
+      "version": "v9.9",
+      "description": "Download the offline stage deck and open it in Chrome.",
+      "thumbnail": "4f51a828ba6d"
     },
-    {
-      "name": "maestro-gitex-v9.6.html",
-      "description": "Animated stage deck with all films, images, fonts and music built in for offline playback.",
-      "bytes": 235731292
-    },
-    {
-      "name": "noura-v2.2.mp4",
-      "description": "Noura’s 60-second persona film for the booth TVs.",
-      "bytes": 34716374
-    },
-    {
+    "fatima": {
       "name": "fatima_v2.3.mp4",
-      "description": "Fatima’s 60-second persona film for the booth TVs.",
-      "bytes": 49666971
+      "bytes": 49666971,
+      "version": "v2.3",
+      "description": "Fatima returns to finish her degree while raising two children.",
+      "thumbnail": "424676519343"
     },
-    {
+    "noura": {
+      "name": "noura-v2.2.mp4",
+      "bytes": 34716374,
+      "version": "v2.2",
+      "description": "Noura works through a tricky AI lesson with her tutor.",
+      "thumbnail": "f6dbf279729d"
+    },
+    "saeed": {
       "name": "saeed-film-v2.3-1080p.mp4",
-      "description": "Saeed’s 60-second persona film for the booth TVs.",
-      "bytes": 56713061
-    },
-    {
-      "name": "deck-journey.mp4",
-      "description": "Reem’s Maestro Journey lesson and live call in full screen.",
-      "bytes": 12203964
-    },
-    {
-      "name": "deck-ipad.mp4",
-      "description": "Reem’s Maestro Journey lesson and live call on an iPad.",
-      "bytes": 24643049
-    },
-    {
-      "name": "majid-tutor-film-v3.mp4",
-      "description": "Ask Majid, a short film featuring Maestro’s Data Management AI tutor.",
-      "bytes": 25219872
-    },
-    {
-      "name": "amna-tutor-film-v3.mp4",
-      "description": "The Road to the Union, a short film featuring Maestro’s UAE Studies AI tutor.",
-      "bytes": 42558955
+      "bytes": 56713061,
+      "version": "v2.3",
+      "description": "Saeed fits his lessons around life on the move.",
+      "thumbnail": "fc3c8c6da4b0"
     }
-  ]
+  }
 }
 </script>
 </body>
