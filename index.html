@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Maestro at GITEX: show files</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f8f5; color: #18251e; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 52rem; margin: auto; padding: clamp(1.25rem, 5vw, 3rem); }
+  h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin: 0 0 .75rem; }
+  ul { margin: 1.6rem 0 0; padding: 0; list-style: none; border-top: 1px solid #c9d4cd; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 1rem 0; border-bottom: 1px solid #c9d4cd; }
+  li div { min-width: 0; }
+  h2 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+  p { margin: .2rem 0; }
+  .size, .current { font-size: .875rem; color: #355444; }
+  .current { display: inline-block; margin-left: .35rem; }
+  a { display: inline-block; flex: none; background: #19513a; color: white;
+       padding: .65rem .95rem; border-radius: .35rem; font-weight: 650; text-decoration: none; }
+  a:hover { background: #0f3a28; }
+  a:focus-visible { outline: 3px solid #19513a; outline-offset: 3px; }
+  @media (max-width: 34rem) { li { flex-direction: column; align-items: start; gap: .65rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Maestro at GITEX: show files</h1>
+  <p>Current stage deck <strong>v9.6</strong></p>
+  <ul>
+    <li>
+      <div><h2>maestro-gitex-v9.6.html <strong class="current">Current deck</strong></h2>
+      <p>Animated stage deck with all films, images, fonts and music built in for offline playback.</p><span class="size">235.73 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/maestro-gitex-v9.6.html" aria-label="Download maestro-gitex-v9.6.html">Download</a>
+    </li>
+    <li>
+      <div><h2>noura-v2.2.mp4</h2>
+      <p>Noura’s 60-second persona film for the booth TVs.</p><span class="size">34.72 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/noura-v2.2.mp4" aria-label="Download noura-v2.2.mp4">Download</a>
+    </li>
+    <li>
+      <div><h2>fatima_v2.3.mp4</h2>
+      <p>Fatima’s 60-second persona film for the booth TVs.</p><span class="size">49.67 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/fatima_v2.3.mp4" aria-label="Download fatima_v2.3.mp4">Download</a>
+    </li>
+    <li>
+      <div><h2>saeed-film-v2.3-1080p.mp4</h2>
+      <p>Saeed’s 60-second persona film for the booth TVs.</p><span class="size">56.71 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/saeed-film-v2.3-1080p.mp4" aria-label="Download saeed-film-v2.3-1080p.mp4">Download</a>
+    </li>
+    <li>
+      <div><h2>deck-journey.mp4</h2>
+      <p>Reem’s Maestro Journey lesson and live call in full screen.</p><span class="size">12.20 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/deck-journey.mp4" aria-label="Download deck-journey.mp4">Download</a>
+    </li>
+    <li>
+      <div><h2>deck-ipad.mp4</h2>
+      <p>Reem’s Maestro Journey lesson and live call on an iPad.</p><span class="size">24.64 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/deck-ipad.mp4" aria-label="Download deck-ipad.mp4">Download</a>
+    </li>
+    <li>
+      <div><h2>majid-tutor-film-v3.mp4</h2>
+      <p>Ask Majid, a short film featuring Maestro’s Data Management AI tutor.</p><span class="size">25.22 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/majid-tutor-film-v3.mp4" aria-label="Download majid-tutor-film-v3.mp4">Download</a>
+    </li>
+    <li>
+      <div><h2>amna-tutor-film-v3.mp4</h2>
+      <p>The Road to the Union, a short film featuring Maestro’s UAE Studies AI tutor.</p><span class="size">42.56 MB</span></div>
+      <a href="https://thecode-maestro-gitex-show.s3.eu-central-1.amazonaws.com/amna-tutor-film-v3.mp4" aria-label="Download amna-tutor-film-v3.mp4">Download</a>
+    </li>
+  </ul>
+</main>
+<script type="application/json" id="show-manifest">
+{
+  "current_deck": {
+    "name": "maestro-gitex-v9.6.html",
+    "version": "v9.6"
+  },
+  "files": [
+    {
+      "name": "maestro-gitex-v9.6.html",
+      "description": "Animated stage deck with all films, images, fonts and music built in for offline playback.",
+      "bytes": 235731292
+    },
+    {
+      "name": "noura-v2.2.mp4",
+      "description": "Noura’s 60-second persona film for the booth TVs.",
+      "bytes": 34716374
+    },
+    {
+      "name": "fatima_v2.3.mp4",
+      "description": "Fatima’s 60-second persona film for the booth TVs.",
+      "bytes": 49666971
+    },
+    {
+      "name": "saeed-film-v2.3-1080p.mp4",
+      "description": "Saeed’s 60-second persona film for the booth TVs.",
+      "bytes": 56713061
+    },
+    {
+      "name": "deck-journey.mp4",
+      "description": "Reem’s Maestro Journey lesson and live call in full screen.",
+      "bytes": 12203964
+    },
+    {
+      "name": "deck-ipad.mp4",
+      "description": "Reem’s Maestro Journey lesson and live call on an iPad.",
+      "bytes": 24643049
+    },
+    {
+      "name": "majid-tutor-film-v3.mp4",
+      "description": "Ask Majid, a short film featuring Maestro’s Data Management AI tutor.",
+      "bytes": 25219872
+    },
+    {
+      "name": "amna-tutor-film-v3.mp4",
+      "description": "The Road to the Union, a short film featuring Maestro’s UAE Studies AI tutor.",
+      "bytes": 42558955
+    }
+  ]
+}
+</script>
+</body>
+</html>
